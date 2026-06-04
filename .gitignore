@@ -1,8 +1,13 @@
 .env
+.idea/
+.pytest_cache/
+.venv/
 backend/.env
+backend/.venv/
 backend/.pytest_cache/
 backend/__pycache__/
 backend/*.db
 frontend/node_modules/
 frontend/dist/
+tests/__pycache__/
 *.pyc
