@@ -1,0 +1,18 @@
+From: Daily Deals <offers@shop-example.com>
+To: Ahmed <ahmed@example.com>
+Subject: Limited time winner discount
+Date: Thu, 04 Jun 2026 10:00:00 +0500
+Message-ID: <promo-spam-001@shop-example.com>
+Authentication-Results: mx.example.com; spf=pass dkim=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Congratulations! You are selected for an exclusive deal.
+
+Claim your free gift now and save big with this special offer. This limited time promotion ends today.
+
+Unsubscribe anytime:
+https://shop-example.com/unsubscribe
+
+Claim deal:
+https://shop-example.com/deal

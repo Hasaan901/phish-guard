@@ -1,0 +1,17 @@
+From: Sara Khan <sara@company.com>
+To: Ahmed <ahmed@company.com>
+Subject: Meeting notes and project schedule
+Date: Thu, 04 Jun 2026 09:30:00 +0500
+Message-ID: <normal-work-001@company.com>
+Authentication-Results: mx.company.com; spf=pass dkim=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Hi Ahmed,
+
+Thanks for joining the meeting today. I reviewed the project schedule and added a few comments in the shared document.
+
+Please check them when you have time. There is no urgent deadline for this feedback.
+
+Regards,
+Sara

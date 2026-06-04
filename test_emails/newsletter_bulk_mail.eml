@@ -1,0 +1,20 @@
+From: Tech Weekly <news@techweekly.example>
+To: Ahmed <ahmed@example.com>
+Subject: This week's product updates
+Date: Thu, 04 Jun 2026 12:00:00 +0500
+Message-ID: <newsletter-001@techweekly.example>
+Authentication-Results: mx.example.com; spf=pass dkim=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+View in browser.
+
+Here are this week's software updates, articles, and product announcements.
+
+Newsletter links:
+https://techweekly.example/article1
+https://techweekly.example/article2
+https://techweekly.example/product
+https://techweekly.example/preferences
+
+Manage subscription or unsubscribe anytime.

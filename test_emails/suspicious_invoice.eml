@@ -1,0 +1,17 @@
+From: Billing Department <billing@unknown-payments.com>
+To: Ahmed <ahmed@example.com>
+Subject: Invoice payment due
+Date: Thu, 04 Jun 2026 11:00:00 +0500
+Message-ID: <invoice-warning-001@unknown-payments.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Hello,
+
+Your invoice payment is overdue. Please review the payment details immediately and confirm your bank details.
+
+Payment portal:
+https://unknown-payments.com/invoice
+
+Regards,
+Billing Department
