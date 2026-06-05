@@ -121,3 +121,5 @@ The API always returns:
   "features_extracted": {}
 }
 ```
+---
+Author: Hasaan Ahmad
