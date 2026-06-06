@@ -37,14 +37,7 @@ LOGGER = logging.getLogger(__name__)
 def create_app() -> Flask:
     app = Flask(__name__)
     init_db()
-    frontend_origins = {
-        os.getenv("FRONTEND_URL", "http://localhost:5173"),
-        "http://localhost:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174",
-    }
-    CORS(app, origins=list(frontend_origins))
+    CORS(app, resources={r"/*": {"origins": "*"}})
 
     @app.post("/analyze")
     def analyze():

@@ -35,19 +35,15 @@ A full-stack phishing analysis app with a Flask backend and React/Vite frontend.
    Working directory: backend
    ```
 
-5. Start the frontend from PyCharm's terminal:
+5. Load the Chrome Extension:
+   - Open Chrome and navigate to `chrome://extensions/`.
+   - Enable **Developer mode** in the top right.
+   - Click **Load unpacked** in the top left.
+   - Select the `extension` folder in this repository: `/Users/hasaanahmed/Desktop/phishing-detector/extension`.
 
-   ```zsh
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-6. Open:
-
-   ```text
-   http://localhost:5173
-   ```
+6. Open Gmail:
+   - Navigate to `https://mail.google.com`.
+   - Click the "PhishGuard Threat Analyzer" floating tab in the bottom-right corner to open the threat panel!
 
 ### Backend
 
@@ -68,18 +64,14 @@ PHISHTANK_API_KEY=your_phishtank_key
 URLSCAN_API_KEY=your_urlscan_key
 IPQUALITYSCORE_API_KEY=your_ipqualityscore_key_optional
 FLASK_PORT=5050
-FRONTEND_URL=http://localhost:5173
 ```
 
-### Frontend
+### Chrome Extension
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
+1. Open Chrome and go to `chrome://extensions/`.
+2. Toggle on **Developer mode** (top-right).
+3. Click **Load unpacked** and select the `extension/` directory.
+4. Click the PhishGuard extension icon in the toolbar to open the Security Dashboard, or open Gmail to start scanning emails.
 
 ## API Keys
 
@@ -97,12 +89,74 @@ curl -X POST http://localhost:5050/analyze \
   -d '{"raw_text":"From: Security <security@example.com>\nReply-To: help@other.example\nSubject: Urgent verify\n\nClick now: https://example.com/login"}'
 ```
 
-## Run Tests
+## Command Reference
 
-```zsh
-cd backend
-pytest ../tests
-```
+### Backend Commands
+
+- **Initialize virtual environment**:
+  ```zsh
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+- **Install dependencies** (from root or backend directory):
+  ```zsh
+  pip install -r requirements.txt
+  ```
+- **Start local Flask server**:
+  ```zsh
+  cd backend
+  python app.py
+  ```
+- **Run automated test suite**:
+  ```zsh
+  cd backend
+  pytest ../tests
+  ```
+- **Trigger manual scan test via curl**:
+  ```zsh
+  curl -X POST http://localhost:5050/analyze \
+    -H "Content-Type: application/json" \
+    -d '{"raw_text":"From: Security <security@example.com>\nSubject: Urgent verify\n\nClick: https://example.com/login"}'
+  ```
+
+### Chrome Extension (Frontend) Commands
+
+- **Developer Actions**: No build/compile commands are required; the extension uses native ES6 JavaScript and vanilla CSS.
+- **Reload Extension**:
+  1. Open Chrome and visit `chrome://extensions/`.
+  2. Locate **PhishGuard Threat Analyzer** and click the circular **Reload** arrow icon.
+- **Inspect Extension Popup/Console**:
+  - Right-click the extension button in the browser toolbar and choose **Inspect popup**.
+- **Inspect Content Script (Gmail view)**:
+  - Open Developer Tools on the Gmail tab (`Cmd+Option+I` on macOS) to see logged messages.
+- **Inspect Dashboard Console**:
+  - Right-click anywhere on the PhishGuard dashboard tab and choose **Inspect**.
+
+### Database (SQLite) Commands
+
+The backend automatically initializes and manages the SQLite database `backend/analysis_history.db`. To manually query the database for debugging:
+
+- **Connect to database**:
+  ```zsh
+  cd backend
+  sqlite3 analysis_history.db
+  ```
+- **List tables**:
+  ```sql
+  .tables
+  ```
+- **Query scan history**:
+  ```sql
+  SELECT id, created_at, subject, sender, verdict, risk_score FROM analyses ORDER BY id DESC LIMIT 5;
+  ```
+- **Query Whitelist/Blacklist rules**:
+  ```sql
+  SELECT id, value, rule_type, note FROM sender_rules;
+  ```
+- **Exit SQLite shell**:
+  ```sql
+  .exit
+  ```
 
 ## Response Shape
 

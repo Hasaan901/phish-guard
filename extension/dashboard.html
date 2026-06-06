@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PhishGuard Security Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="db-app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-brand">
+        <div class="db-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l5.59-5.59L17 9l-7 7z"/></svg>
+        </div>
+        <span class="db-brand-name">PhishGuard</span>
+      </div>
+
+      <nav class="db-nav" aria-label="Sidebar navigation">
+        <button class="db-nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          Overview
+        </button>
+        <button class="db-nav-item" data-tab="history">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          Analysis History
+        </button>
+        <button class="db-nav-item" data-tab="rules">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          Sender Rules
+        </button>
+        <button class="db-nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="db-sidebar-footer">
+        <div class="db-connection-badge">
+          <span id="db-status-dot" class="db-status-dot"></span>
+          <span id="db-status-text">Backend Offline</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="db-main">
+      <header class="db-header">
+        <div>
+          <h1 id="db-page-title">Threat Overview</h1>
+          <p id="db-page-subtitle" class="db-subtitle">System status and scan analytics</p>
+        </div>
+        <button id="db-btn-refresh" class="db-btn-secondary">
+          <svg viewBox="0 0 24 24" class="db-icon"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Sync Data
+        </button>
+      </header>
+
+      <div class="db-content">
+        <!-- Tab: Overview -->
+        <section id="db-tab-overview" class="db-tab-panel active">
+          <!-- Metrics Strip -->
+          <div class="db-stats-grid">
+            <div class="db-stat-card">
+              <div class="db-stat-icon purple">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              </div>
+              <div class="db-stat-details">
+                <h3>Total Scans</h3>
+                <span id="stat-total" class="db-stat-value">0</span>
+              </div>
+            </div>
+
+            <div class="db-stat-card">
+              <div class="db-stat-icon green">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </div>
+              <div class="db-stat-details">
+                <h3>Legitimate</h3>
+                <span id="stat-legitimate" class="db-stat-value">0</span>
+              </div>
+            </div>
+
+            <div class="db-stat-card">
+              <div class="db-stat-icon yellow">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              </div>
+              <div class="db-stat-details">
+                <h3>Spam Detected</h3>
+                <span id="stat-spam" class="db-stat-value">0</span>
+              </div>
+            </div>
+
+            <div class="db-stat-card">
+              <div class="db-stat-icon red">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              </div>
+              <div class="db-stat-details">
+                <h3>Phishing Threat</h3>
+                <span id="stat-phishing" class="db-stat-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid Split Grid (Charts & Lists) -->
+          <div class="db-split-grid">
+            <div class="db-card flex-col">
+              <div class="db-card-header">
+                <h2>Threat Classification Ratio</h2>
+              </div>
+              <div class="db-chart-container">
+                <!-- Custom SVG Visual Ratio Indicator -->
+                <div class="db-ratio-visual">
+                  <div id="ratio-phishing" class="db-ratio-bar red" style="width: 0%"></div>
+                  <div id="ratio-spam" class="db-ratio-bar yellow" style="width: 0%"></div>
+                  <div id="ratio-legitimate" class="db-ratio-bar green" style="width: 0%"></div>
+                </div>
+                <div class="db-ratio-legend">
+                  <div class="legend-item"><span class="legend-dot red"></span> Phishing (<span id="legend-pct-phishing">0%</span>)</div>
+                  <div class="legend-item"><span class="legend-dot yellow"></span> Spam (<span id="legend-pct-spam">0%</span>)</div>
+                  <div class="legend-item"><span class="legend-dot green"></span> Legitimate (<span id="legend-pct-legitimate">0%</span>)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="db-card flex-col">
+              <div class="db-card-header">
+                <h2>Risky Senders Detected</h2>
+              </div>
+              <div class="db-sender-list-wrapper">
+                <ul id="db-risky-senders" class="db-risky-senders">
+                  <li class="muted">No risky senders logged yet.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Analysis History -->
+        <section id="db-tab-history" class="db-tab-panel">
+          <div class="db-card">
+            <div class="db-history-toolbar">
+              <!-- Search bar -->
+              <div class="db-search-wrapper">
+                <svg viewBox="0 0 24 24" class="db-search-icon"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="history-search" placeholder="Search by subject, sender email, or content keywords...">
+              </div>
+
+              <!-- Filter tabs -->
+              <div class="db-filter-group">
+                <button class="db-filter-btn active" data-filter="all">All</button>
+                <button class="db-filter-btn" data-filter="phishing">Phishing</button>
+                <button class="db-filter-btn" data-filter="spam">Spam</button>
+                <button class="db-filter-btn" data-filter="legitimate">Legitimate</button>
+              </div>
+
+              <a id="db-btn-export" href="#" class="db-btn-secondary">Export CSV</a>
+            </div>
+
+            <!-- Table -->
+            <div class="db-table-container">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th>Verdict</th>
+                    <th>Email Subject</th>
+                    <th>Sender</th>
+                    <th>Risk</th>
+                    <th>Category</th>
+                    <th>Scanned Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="db-history-table-body">
+                  <tr>
+                    <td colspan="7" class="text-center muted">Loading analysis records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Sender Rules -->
+        <section id="db-tab-rules" class="db-tab-panel">
+          <div class="db-split-grid rules-layout">
+            <!-- Add rule form -->
+            <div class="db-card">
+              <div class="db-card-header">
+                <h2>Add Rule</h2>
+              </div>
+              <form id="db-rule-form" class="db-form">
+                <div class="db-form-group">
+                  <label for="rule-value">Sender Email or Domain</label>
+                  <input type="text" id="rule-value" placeholder="e.g. spammer@scam.com or suspicious-domain.com" required>
+                </div>
+                <div class="db-form-group">
+                  <label for="rule-type">Rule Action</label>
+                  <select id="rule-type">
+                    <option value="block">Blacklist (Always Flag Spam)</option>
+                    <option value="allow">Whitelist (Always Trusted)</option>
+                  </select>
+                </div>
+                <div class="db-form-group">
+                  <label for="rule-note">Note</label>
+                  <input type="text" id="rule-note" placeholder="e.g. Known support address or domain name">
+                </div>
+                <button type="submit" class="db-btn-primary">Add Rule</button>
+              </form>
+            </div>
+
+            <!-- Rules list -->
+            <div class="db-card">
+              <div class="db-card-header">
+                <h2>Whitelist & Blacklist Rules</h2>
+              </div>
+              <div class="db-rules-list-wrapper">
+                <table class="db-rules-table">
+                  <thead>
+                    <tr>
+                      <th>Rule Type</th>
+                      <th>Match Expression</th>
+                      <th>Note</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="db-rules-table-body">
+                    <tr>
+                      <td colspan="4" class="text-center muted">Loading sender rules...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Settings -->
+        <section id="db-tab-settings" class="db-tab-panel">
+          <div class="db-card max-width-600">
+            <div class="db-card-header">
+              <h2>Engine Configuration</h2>
+            </div>
+            <form id="db-settings-form" class="db-form">
+              <div class="db-form-group">
+                <label for="backend-url">Backend Server URL</label>
+                <input type="url" id="backend-url" placeholder="http://localhost:5050" required>
+                <span class="db-form-help">Enter the base URL of your running Flask phishing detector backend.</span>
+              </div>
+              <div class="db-settings-actions">
+                <button type="button" id="db-btn-test-connection" class="db-btn-secondary">Test Connection</button>
+                <button type="submit" class="db-btn-primary">Save Settings</button>
+              </div>
+              <div id="db-settings-feedback" class="db-feedback-banner"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Report Modal -->
+  <div id="db-detail-modal" class="db-modal-backdrop">
+    <div class="db-modal">
+      <div class="db-modal-header">
+        <div>
+          <span class="db-modal-eyebrow">Detailed Email Threat Audit</span>
+          <h2 id="modal-subject">Urgent Verification Required</h2>
+          <p id="modal-sender" class="db-modal-sender">From: Security Center &lt;support@paypal-secure-update.com&gt;</p>
+        </div>
+        <button id="modal-close-btn" class="db-modal-close">&times;</button>
+      </div>
+
+      <div class="db-modal-body">
+        <div class="db-modal-grid">
+          <!-- Left Column - Metrics & Text -->
+          <div class="db-modal-col">
+            <div class="db-card compact">
+              <h3>Verdict & Risk</h3>
+              <div class="db-modal-verdict-summary">
+                <div id="modal-verdict-pill" class="db-verdict-pill">PHISHING</div>
+                <div class="db-modal-metric-badge">
+                  <span>Risk Score:</span>
+                  <strong id="modal-risk-score">90/100</strong>
+                </div>
+                <div class="db-modal-metric-badge">
+                  <span>Confidence:</span>
+                  <strong id="modal-confidence">85%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="db-card compact">
+              <h3>Recommended Security Action</h3>
+              <p id="modal-action" class="db-highlight-text">Do not reply, click any links, or download attachments.</p>
+            </div>
+
+            <div class="db-card compact">
+              <h3>Gemini AI / Rule Explanation</h3>
+              <p id="modal-explanation" class="db-text-box">The email claims to be PayPal...</p>
+            </div>
+
+            <div class="db-card compact">
+              <h3>Email Plain Text Body</h3>
+              <pre id="modal-body" class="db-code-box">Email content goes here...</pre>
+            </div>
+          </div>
+
+          <!-- Right Column - Threat Indicators & URL lists -->
+          <div class="db-modal-col">
+            <div class="db-card compact">
+              <h3>Detected Indicators</h3>
+              <ul id="modal-indicators" class="db-modal-list">
+                <!-- Javascript builds items here -->
+              </ul>
+            </div>
+
+            <div class="db-card compact">
+              <h3>Embedded Link Verification</h3>
+              <ul id="modal-urls" class="db-modal-list">
+                <!-- Javascript builds items here -->
+              </ul>
+            </div>
+
+            <div class="db-card compact">
+              <h3>File Attachments Checked</h3>
+              <ul id="modal-attachments" class="db-modal-list">
+                <!-- Javascript builds items here -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-modal-footer">
+        <div class="db-modal-feedback">
+          <span>Was this classification correct?</span>
+          <button id="modal-btn-correct" class="db-btn-feedback correct">Correct</button>
+          <button id="modal-btn-wrong" class="db-btn-feedback wrong">Incorrect</button>
+        </div>
+        <button id="modal-btn-close" class="db-btn-secondary">Close Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
